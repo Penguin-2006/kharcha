@@ -1,9 +1,16 @@
 {
   "name": "kharcha-mcp",
   "version": "0.1.0",
+  "mcpName": "io.github.Penguin-2006/kharcha",
   "description": "MCP server for splitting shared expenses with friends: equal, exact, percent and share splits, simplified settle-up plans and UPI payment links",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Penguin-2006/kharcha.git",
+    "directory": "packages/kharcha-mcp"
+  },
+  "homepage": "https://github.com/Penguin-2006/kharcha#readme",
   "bin": {
     "kharcha-mcp": "dist/stdio.js"
   },

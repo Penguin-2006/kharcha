@@ -4,6 +4,12 @@
   "description": "A terminal AI agent with a hand-written tool loop that talks to the Kharcha MCP server over stdio or Streamable HTTP with OAuth",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Penguin-2006/kharcha.git",
+    "directory": "packages/kharcha-agent"
+  },
+  "homepage": "https://github.com/Penguin-2006/kharcha#readme",
   "bin": {
     "kharcha-agent": "dist/cli.js"
   },
