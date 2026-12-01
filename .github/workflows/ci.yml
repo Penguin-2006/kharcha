@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: kharcha
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/kharcha
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/kharcha
+      BETTER_AUTH_SECRET: ci-only-secret-ci-only-secret-1234
+      BETTER_AUTH_URL: http://localhost:3000
+      AUTH_RATE_LIMIT: "off"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run db:migrate
+      - run: npm test
+      - run: npm run build
+      - name: End-to-end OAuth and MCP checks
+        run: |
+          npx next start -p 3000 > next.log 2>&1 &
+          npx wait-on -t 60000 http://localhost:3000
+          npm run e2e
+      - if: failure()
+        run: cat next.log || true
+
+  evals:
+    needs: check
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      EVAL_DELAY_MS: "20000"
+      EVAL_MIN_PASS_RATE: "0.8"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:packages
+      - run: npm run eval
+      - if: always()
+        run: cat packages/kharcha-agent/evals/results/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: eval-results
+          path: packages/kharcha-agent/evals/results

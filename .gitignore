@@ -1,0 +1,11 @@
+node_modules
+.next
+dist
+.env
+.env.local
+*.tsbuildinfo
+packages/kharcha-agent/evals/results
+.vercel
+next-env.d.ts
+AGENTS.md
+kharcha.txt

@@ -1,0 +1,42 @@
+{
+  "name": "kharcha-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for splitting shared expenses with friends: equal, exact, percent and share splits, simplified settle-up plans and UPI payment links",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "kharcha-mcp": "dist/stdio.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "claude",
+    "expenses",
+    "splitwise",
+    "upi"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  }
+}

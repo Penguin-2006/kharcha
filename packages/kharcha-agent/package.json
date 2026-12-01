@@ -1,0 +1,40 @@
+{
+  "name": "kharcha-agent",
+  "version": "0.1.0",
+  "description": "A terminal AI agent with a hand-written tool loop that talks to the Kharcha MCP server over stdio or Streamable HTTP with OAuth",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "kharcha-agent": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-client",
+    "agent",
+    "ai-agent",
+    "groq",
+    "oauth"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.4.0"
+  }
+}

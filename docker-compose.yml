@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: kharcha
+    ports:
+      - "5434:5432"
+    volumes:
+      - kharcha-pg:/var/lib/postgresql/data
+
+volumes:
+  kharcha-pg:

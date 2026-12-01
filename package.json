@@ -1,0 +1,52 @@
+{
+  "name": "kharcha",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/kharcha-mcp",
+    "packages/kharcha-agent"
+  ],
+  "scripts": {
+    "build:packages": "npm run build -w kharcha-mcp -w kharcha-agent",
+    "dev": "npm run build:packages && next dev",
+    "build": "npm run build:packages && next build",
+    "start": "next start",
+    "typecheck": "npm run build:packages && next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "server": "node packages/kharcha-mcp/dist/stdio.js",
+    "agent": "node --env-file-if-exists=.env packages/kharcha-agent/dist/cli.js --stdio \"node packages/kharcha-mcp/dist/stdio.js\"",
+    "inspector": "npx @modelcontextprotocol/inspector node packages/kharcha-mcp/dist/stdio.js",
+    "eval": "tsx --env-file-if-exists=.env packages/kharcha-agent/evals/run.ts",
+    "e2e": "tsx scripts/e2e.ts"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "^1.7.29",
+    "@better-auth/mcp": "^1.7.29",
+    "@better-auth/oauth-provider": "^1.7.29",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "better-auth": "^1.7.29",
+    "drizzle-orm": "^0.45.4",
+    "next": "^16.4.6",
+    "postgres": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "dotenv": "^18.0.10",
+    "drizzle-kit": "^0.31.11",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wait-on": "^9.5.1"
+  }
+}

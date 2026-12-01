@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-white text-neutral-900 antialiased;
+}
+
+code {
+  @apply rounded bg-neutral-100 px-1 py-0.5 text-[13px];
+}
