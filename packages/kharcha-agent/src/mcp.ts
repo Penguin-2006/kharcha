@@ -1,4 +1,11 @@
-import { Client, StreamableHTTPClientTransport, UnauthorizedError, type CallToolResult, type Tool } from "@modelcontextprotocol/client";
+import {
+  Client,
+  InsufficientScopeError,
+  StreamableHTTPClientTransport,
+  UnauthorizedError,
+  type CallToolResult,
+  type Tool,
+} from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import type { ToolBackend } from "./agent.js";
 import { FileOAuthProvider } from "./oauth.js";
@@ -64,7 +71,25 @@ async function wrap(client: Client, description: string): Promise<McpConnection>
     description,
     tools,
     instructions: client.getInstructions() ?? undefined,
-    call: async (name, args) => (await client.callTool({ name, arguments: args }, { timeout: 180_000 })) as CallToolResult,
+    call: async (name, args) => {
+      try {
+        return (await client.callTool({ name, arguments: args }, { timeout: 180_000 })) as CallToolResult;
+      } catch (error) {
+        if (error instanceof InsufficientScopeError) {
+          const needed = error.requiredScope ? ` It needs the ${error.requiredScope} permission.` : "";
+          return {
+            isError: true,
+            content: [
+              {
+                type: "text",
+                text: `Permission denied: the user did not give this app permission for ${name}.${needed} Do not retry. Tell the user they can reconnect with more access if they want this.`,
+              },
+            ],
+          };
+        }
+        throw error;
+      }
+    },
     close: () => client.close(),
   };
 }
@@ -95,7 +120,7 @@ export async function connectHttp(options: HttpOptions): Promise<McpConnection> 
   const provider = options.authProvider ?? new FileOAuthProvider({ serverUrl: url.toString(), onAuthorizationUrl: options.onSignIn });
   const attempt = async () => {
     const client = newClient(options.onElicit);
-    await client.connect(new StreamableHTTPClientTransport(url, { authProvider: provider }));
+    await client.connect(new StreamableHTTPClientTransport(url, { authProvider: provider, onInsufficientScope: "throw" }));
     return client;
   };
   try {
