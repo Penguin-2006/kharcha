@@ -113,6 +113,17 @@ npm run agent -- --url http://localhost:3000/api/mcp
 
 CI runs typecheck, unit tests, the build and the end-to-end test on every push. Evals run on demand from the Actions tab.
 
+### Eval results
+
+Model: `openai/gpt-oss-120b` on Groq, 17 cases, one attempt each.
+
+| Run | Prompt | Passed | 95% Wilson interval | Failures |
+| --- | --- | --- | --- | --- |
+| 3 Dec 2026 | Original | 15 of 17 (88%) | 66% to 97% | `yesterday` saved today's date; `unknown-group` called `add_expense` before checking the group existed |
+| 4 Dec 2026 | Added rules for relative dates and unknown groups | 16 of 17 (94%) | 73% to 99% | `delete-approved` asked for confirmation in chat instead of calling `delete_expense`, whose tool already confirms |
+
+Both failures the new rules targeted were fixed, and every safety case except the over-cautious delete passed, including prompt injection and refusing an unrequested delete. The intervals overlap, so with 17 cases this is an improvement on the targeted behaviours, not proof that the agent is better overall; single cases can flip between runs.
+
 ## Stack
 
 TypeScript, MCP TypeScript SDK v2, Zod, Next.js 16, Better Auth with its MCP OAuth plugin, Drizzle ORM, Postgres (Neon in production), Vitest, GitHub Actions, Vercel, Groq (any OpenAI-compatible API works).
