@@ -1,18 +1,20 @@
 # Kharcha
 
+**Live:** https://kharcha-blush.vercel.app · add `https://kharcha-blush.vercel.app/api/mcp` to Claude as a custom connector.
+
 Split trip, flat and dinner expenses by talking to an AI assistant. Kharcha is a **Model Context Protocol (MCP) server** that keeps a shared-expense ledger, works out the fewest payments that settle a group, and gives UPI payment links. The same server runs three ways:
 
 | Where | Transport | Auth | Data |
 | --- | --- | --- | --- |
-| Claude Desktop, MCP Inspector, any local MCP client | stdio (`npx -y kharcha-mcp`) | none, it runs on your own computer | `~/.kharcha/ledger.json` |
+| Claude Desktop, MCP Inspector, any local MCP client | stdio (`node packages/kharcha-mcp/dist/stdio.js`) | none, it runs on your own computer | `~/.kharcha/ledger.json` |
 | Claude (web, desktop, mobile) as a custom connector | Streamable HTTP at `/api/mcp` | OAuth 2.1 with PKCE, dynamic client registration and per-tool scopes | Postgres, one ledger per account |
 | `kharcha-agent`, a terminal agent with a hand-written tool loop | stdio or Streamable HTTP | OAuth through a loopback redirect | either of the above |
 
 ## What is in the repo
 
 ```
-packages/kharcha-mcp     the MCP server, published to npm (ledger maths, stores, tools, resources, prompts, stdio entry)
-packages/kharcha-agent   the agent CLI, published to npm (LLM client, agent loop, MCP client, OAuth, traces, evals)
+packages/kharcha-mcp     the MCP server, packaged for npm (ledger maths, stores, tools, resources, prompts, stdio entry)
+packages/kharcha-agent   the agent CLI, packaged for npm (LLM client, agent loop, MCP client, OAuth, traces, evals)
 src/                     the Next.js web app (sign-in, OAuth consent, dashboard, /api/mcp endpoint)
 scripts/                 database migration and the end-to-end OAuth test
 ```
@@ -86,12 +88,12 @@ npm run build:packages
 npm run inspector
 ```
 
-Use it from Claude Desktop (Settings → Developer → Edit config):
+Use it from Claude Desktop (Settings → Developer → Edit config), after `npm run build:packages`, with the full path to your clone:
 
 ```json
 {
   "mcpServers": {
-    "kharcha": { "command": "npx", "args": ["-y", "kharcha-mcp"] }
+    "kharcha": { "command": "node", "args": ["/full/path/to/kharcha/packages/kharcha-mcp/dist/stdio.js"] }
   }
 }
 ```
