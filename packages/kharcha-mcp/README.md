@@ -2,6 +2,8 @@
 
 An MCP server for splitting shared expenses with friends. It keeps a ledger of groups, expenses and repayments, supports equal, exact, percent and share splits to the paisa, works out the fewest payments that settle everyone, and builds UPI payment links.
 
+> Not published to npm yet. Until it is, run it from a clone of this repository as described in the [main README](../../README.md).
+
 ## Use it in Claude Desktop
 
 Open Settings → Developer → Edit config and add:

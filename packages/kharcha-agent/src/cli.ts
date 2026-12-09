@@ -10,13 +10,13 @@ import { JsonlTracer, noopTracer, type Tracer } from "./trace.js";
 const HELP = `kharcha-agent: chat with your Kharcha ledger from the terminal
 
 Usage:
-  kharcha-agent                         use a local ledger (runs npx -y kharcha-mcp)
+  kharcha-agent --stdio "node packages/kharcha-mcp/dist/stdio.js"   use a local ledger
   kharcha-agent --url <server>/api/mcp  use your online Kharcha account (signs in with OAuth)
   kharcha-agent -p "who owes what in Goa Trip?"   ask one question and exit
 
 Options:
   --url <url>        Streamable HTTP MCP server URL
-  --stdio <command>  command that starts a stdio MCP server (default: npx -y kharcha-mcp)
+  --stdio <command>  command that starts a stdio MCP server
   --model <name>     model name (default: openai/gpt-oss-120b, or KHARCHA_MODEL)
   --base-url <url>   OpenAI-compatible API base URL (default: Groq, or LLM_BASE_URL)
   -p, --prompt <text> run one prompt and exit
@@ -111,7 +111,8 @@ async function main() {
       },
     });
   } else {
-    const [command, ...args] = splitCommand(values.stdio ?? "npx -y kharcha-mcp");
+    if (!values.stdio) throw new Error('Pass --url <server>/api/mcp, or --stdio "node packages/kharcha-mcp/dist/stdio.js" for a local ledger.');
+    const [command, ...args] = splitCommand(values.stdio);
     connection = await connectStdio({ command, args, onElicit });
   }
 

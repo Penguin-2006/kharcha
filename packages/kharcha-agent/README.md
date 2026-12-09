@@ -2,6 +2,8 @@
 
 A terminal AI agent for the Kharcha expense ledger. It is a hand-written agent loop with no framework: it sends the conversation and the MCP tool list to an OpenAI-compatible model, runs the tool calls the model asks for through an MCP client, feeds the results back, and repeats until the model answers.
 
+> Not published to npm yet. Until it is, run it from a clone of this repository as described in the [main README](../../README.md).
+
 ## Run it
 
 ```bash

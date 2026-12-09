@@ -20,10 +20,11 @@ function ConnectSteps() {
           Claude (web or desktop): Settings → Connectors → Add custom connector, then paste <code>{MCP_RESOURCE}</code>
         </li>
         <li>
-          The Kharcha agent in a terminal: <code>npx kharcha-agent --url {MCP_RESOURCE}</code>
+          The Kharcha agent in a terminal: clone the repository, then run <code>npm run agent -- --url {MCP_RESOURCE}</code>
         </li>
         <li>
-          Offline on your own computer, without an account: add <code>npx -y kharcha-mcp</code> as a local MCP server
+          Offline on your own computer, without an account: clone the repository and add{" "}
+          <code>node packages/kharcha-mcp/dist/stdio.js</code> as a local MCP server
         </li>
       </ol>
     </section>
